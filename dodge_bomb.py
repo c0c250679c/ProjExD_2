@@ -4,8 +4,6 @@ import sys
 import pygame as pg
 import time
 
-
-
 WIDTH, HEIGHT = 1100, 650
 DELTA = {
     pg.K_UP: (0, -5),
@@ -14,7 +12,6 @@ DELTA = {
     pg.K_RIGHT: (+5, 0),
 }
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
-
 
 def check_bound(rct: pg.Rect) -> tuple[bool, bool]:
     """
@@ -29,26 +26,24 @@ def check_bound(rct: pg.Rect) -> tuple[bool, bool]:
         tate = False
     return yoko, tate
 def gameover(screen: pg.Surface) -> None:
+    """
+    gameOver時にこうかとんの画像とGameOverの文字を表示する
+    引数: screen
+    戻り値なし
+    """
     bb_img = pg.Surface((WIDTH,HEIGHT)) #空のSurfaceの作成
     pg.draw.rect(bb_img,(0,0,0),(0,0,WIDTH,HEIGHT))
     bb_img.set_alpha(128)
     fonto = pg.font.Font(None, 80)
     txt = fonto.render("GameOver",True,(255,255,255))
     img = pg.image.load("fig/8.png")
-    kk_rct = bb_img.get_rect()
-    kk_rct.center = 300,200
-    bb_img.blit(bb_img,kk_rct)
-    kk_rct = bb_img.get_rect()
-   
-    
-
-    
-    bb_img.blit(img,[WIDTH+100,HEIGHT/2])
-    
-    screen.blit(bb_img,[300,200])
+    txt_rct = txt.get_rect(center=(WIDTH // 2, HEIGHT // 2))
+    bb_img.blit(txt, txt_rct)
+    bb_img.blit(img, (WIDTH // 2 - 200, HEIGHT // 2 - img.get_height() // 2))
+    bb_img.blit(img, (WIDTH // 2 + 150, HEIGHT // 2 - img.get_height() // 2))  
+    screen.blit(bb_img,[0,0])
     pg.display.update()
     time.sleep(5)
-
 
 def main():
     pg.display.set_caption("逃げろ！こうかとん")
@@ -96,20 +91,16 @@ def main():
             # 横か縦のどちらかがはみ出ていたら
             kk_rct.move_ip(-sum_mv[0], -sum_mv[1])  # 更新前の位置に戻す
         screen.blit(kk_img, kk_rct)
-
         bb_rct.move_ip(vx, vy)  # 爆弾の移動
         yoko, tate = check_bound(bb_rct)
         if not yoko:  # 横方向にはみ出ていたら
             vx *= -1  # vxの符号を反転させる
         if not tate:  # 縦方向にはみ出ていたら
             vy *= -1  # vyの符号を反転させる
-
         screen.blit(bb_img, bb_rct)  # 爆弾の描画
         pg.display.update()
         tmr += 1
         clock.tick(50)
-
-
 if __name__ == "__main__":
     pg.init()
     main()
