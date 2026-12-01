@@ -39,8 +39,7 @@ def gameover(screen: pg.Surface) -> None:
     kk_rct.center = 300,200
     bb_img.blit(bb_img,kk_rct)
     kk_rct = bb_img.get_rect()
-    kk_rct.center = 300, 200
-    screen.blit(bb_img, kk_rct)
+   
     
 
     
@@ -67,9 +66,6 @@ def main():
     vx, vy = +5, +5  # 爆弾の速度
     clock = pg.time.Clock()
     tmr = 0
-
-
-
     while True:
         for event in pg.event.get():
             if event.type == pg.QUIT: 
