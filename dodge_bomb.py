@@ -2,6 +2,8 @@ import os
 import random
 import sys
 import pygame as pg
+import time
+
 
 
 WIDTH, HEIGHT = 1100, 650
@@ -26,6 +28,27 @@ def check_bound(rct: pg.Rect) -> tuple[bool, bool]:
     if rct.top < 0 or HEIGHT < rct.bottom:  # 縦方向のはみ出し判定
         tate = False
     return yoko, tate
+def gameover(screen: pg.Surface) -> None:
+    bb_img = pg.Surface((WIDTH,HEIGHT)) #空のSurfaceの作成
+    pg.draw.rect(bb_img,(0,0,0),(0,0,WIDTH,HEIGHT))
+    bb_img.set_alpha(128)
+    fonto = pg.font.Font(None, 80)
+    txt = fonto.render("GameOver",True,(255,255,255))
+    img = pg.image.load("fig/8.png")
+    kk_rct = bb_img.get_rect()
+    kk_rct.center = 300,200
+    bb_img.blit(bb_img,kk_rct)
+    kk_rct = bb_img.get_rect()
+    kk_rct.center = 300, 200
+    screen.blit(bb_img, kk_rct)
+    
+
+    
+    bb_img.blit(img,[WIDTH+100,HEIGHT/2])
+    
+    screen.blit(bb_img,[300,200])
+    pg.display.update()
+    time.sleep(5)
 
 
 def main():
@@ -44,13 +67,17 @@ def main():
     vx, vy = +5, +5  # 爆弾の速度
     clock = pg.time.Clock()
     tmr = 0
+
+
+
     while True:
         for event in pg.event.get():
             if event.type == pg.QUIT: 
                 return
 
         if kk_rct.colliderect(bb_rct):  # こうかとんと爆弾がぶつかったら
-            print("ゲームオーバー")
+            gameover(screen)
+            
             return  # ゲームオーバー
         screen.blit(bg_img, [0, 0]) 
 
